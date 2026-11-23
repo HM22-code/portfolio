@@ -1,4 +1,4 @@
-import { mdiCellphoneLink, mdiGamepadVariantOutline, mdiPaletteOutline, mdiWeb, mdiCube } from '@mdi/js';
+import { mdiCellphoneLink, mdiGamepadVariantOutline, mdiPaletteOutline, mdiWeb } from '@mdi/js';
 import Icon from '@mdi/react';
 import { useTranslation } from 'react-i18next';
 

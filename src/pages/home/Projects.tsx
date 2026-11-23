@@ -1,35 +1,35 @@
-import ProjectCard from "../../components/ProjectCard";
-import { ProjectItem } from "../../interfaces/ProjectItem";
-import project1 from "/assets/img/project-1.png";
-import project2 from "/assets/img/project-2.png";
-import project3 from "/assets/img/project-3.png";
 import { useTranslation } from 'react-i18next';
+import ProjectCard from '../../components/ProjectCard';
+import { ProjectItem } from '../../interfaces/ProjectItem';
 
-// Projects section
 function Projects() {
     const { t } = useTranslation();
+
     const projects: ProjectItem[] = [
         {
-            preview: project1,
-            link: "https://github.com/HM22-code/RPG-idea",
-            title: t('projects.project1'),
-            subtitle: t('projects.subtitle1'),
-            description: t('projects.description1')
+            preview:     '/assets/img/project-1.png',
+            title:       t('projects.project1'),
+            subtitle:    t('projects.subtitle1'),
+            description: t('projects.description1'),
+            stack:       ['Angular', 'Angular Material', 'TypeScript'],
+            githubLink:  'https://github.com/HM22-code/RPG-idea',
         },
         {
-            preview: project2,
-            link: "https://hm22-code.github.io/static-web-page-showcase/",
-            title: t('projects.project2'),
-            subtitle: t('projects.subtitle2'),
-            description: t('projects.description2')
+            preview:     '/assets/img/project-2.png',
+            title:       t('projects.project2'),
+            subtitle:    t('projects.subtitle2'),
+            description: t('projects.description2'),
+            stack:       ['React', 'Tailwind CSS', 'TypeScript'],
+            liveLink:    'https://hm22-code.github.io/static-web-page-showcase/',
         },
         {
-            preview: project3,
-            link: "https://jude-erdrick.itch.io/ex-raceone",
-            title: t('projects.project3'),
-            subtitle: t('projects.subtitle3'),
-            description: t('projects.description3')
-        }
+            preview:     '/assets/img/project-3.png',
+            title:       t('projects.project3'),
+            subtitle:    t('projects.subtitle3'),
+            description: t('projects.description3'),
+            stack:       ['Python', 'Pygame'],
+            liveLink:    'https://jude-erdrick.itch.io/ex-raceone',
+        },
     ];
 
     return (
@@ -37,24 +37,21 @@ function Projects() {
             id="projects"
             className="section"
             data-aos="fade-up"
-            data-aos-offset="200"
-            data-aos-delay="50"
-            data-aos-duration="1000"
+            data-aos-offset="150"
+            data-aos-duration="600"
             data-aos-easing="ease-in-out"
         >
-            <h2 className="title is-4">
+            <h2 className="title is-4" style={{ marginBottom: '2rem' }}>
                 {t('projects.title')}
             </h2>
-            <br/>
-            <div className="columns is-multiline is-half-tablet">
-                {
-                    projects.map((item, index) =>
-                        <ProjectCard key={index} item={item}/>
-                    )
-                }
+
+            <div className="columns is-multiline">
+                {projects.map((project) => (
+                    <ProjectCard key={project.title} project={project} />
+                ))}
             </div>
         </section>
-    )
+    );
 }
 
 export default Projects;

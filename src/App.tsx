@@ -11,22 +11,22 @@ import './locales/i18n';
 function App() {
     // Initialize AOS library
     useEffect(() => {
-        AOS.init();
-    }, [])
+        AOS.init({
+            once: true,        // N'anime qu'une seule fois
+            offset: 80,
+            duration: 700,
+        });
+    }, []);
 
-	return (
-		<>
-        {
-            <div>
-                <Navbar />
-                <main>
-                    <Home />
-                </main>
-                <Footer />
-            </div>
-        }
-		</>
-	);
+    return (
+        <div>
+            <Navbar />
+            <main>
+                <Home />
+            </main>
+            <Footer />
+        </div>
+    );
 }
 
 export default App;

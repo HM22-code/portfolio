@@ -13,6 +13,9 @@
 @import '../node_modules/bulma/bulma.sass';
 @import '../themes/dark-theme';
 
+// ─── Retro-Futurist Design System (importé à la fin pour priorité absolue) ───
+@import 'retro-design-system';
+
 a {
     color: $primary;
 }
@@ -30,16 +33,8 @@ footer a.link:hover {
     text-decoration: underline;
 }
 
-.box p {
-    color: $dark;
-}
-
 .hero-body {
     justify-content: center;
-}
-
-.navbar {
-    border-bottom: 1px solid $light;
 }
 
 .profile-name {
@@ -94,14 +89,6 @@ $bulma-color: #59d2d6aa;
     color: $primary;
 }
 
-.card-image {
-    transition: 400ms ease 100ms;
-}
-.card-image:hover {
-    filter: blur(1px);
-    transition: 1s, 1s;
-}
-
 #profile:hover {
     filter: drop-shadow(0 0 2em $primary);
     transition: filter 300ms;
@@ -113,29 +100,6 @@ $bulma-color: #59d2d6aa;
 
 #language-fr:hover {
     color: $primary;
-}
-
-@keyframes spin {
-    to {
-        --angle: 360deg;
-    }
-}
-
-#hero-banner {
-    --border-width: 2px;
-    border: var(--border-width) solid transparent;
-    border-radius: 0px;
-    box-sizing: border-box;
-    border-image: conic-gradient(from var(--angle), $primary 80%, opacify(lighten($primary, 80%), 0.4) 88%, opacify(lighten($secondary, 80%), 0.4) 92%, $primary 100%) 0.5;
-    animation: spin 3s linear infinite paused;
-    animation-play-state: running;
-    background: radial-gradient(circle, opacify(darken($secondary, 1%), 0.4) 0%, opacify(darken($primary, 7%), 0.4) 100%);
-}
-
-@property --angle {
-    syntax: '<angle>';
-    initial-value: 0deg;
-    inherits: false;
 }
 
 img {
@@ -162,10 +126,21 @@ img:hover {
 
 .scroll-indicator {
     position: absolute;
-    bottom: 2rem;
+    bottom: 3.5rem;
+    background-color: $body-background-color;
+    border-radius: 50%;
+    width: 1.5rem;
+    height: 1.5rem;
     left: 50%;
     transform: translateX(-50%);
     animation: bounce 2s infinite;
+}
+.scroll-indicator span {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
 }
 
 @keyframes bounce {
@@ -175,54 +150,4 @@ img:hover {
     50% {
         transform: translateX(-50%) translateY(-10px);
     }
-}
-
-#social {
-    background: radial-gradient(circle, opacify(darken($secondary, 10%), 0.4) 0%, opacify(darken($primary, 10%), 0.7) 100%);
-}
-
-#social a {
-    filter: drop-shadow(0 0 0.2em $secondary);
-}
-
-#social a:hover {
-    color: $primary;
-    filter: drop-shadow(0 0 0.05em $primary);
-    transition: filter 300ms;
-}
-
-#hero {
-    background: linear-gradient(270deg, $primary, $secondary);
-    background-size: 400% 400%;
-    -webkit-animation: GradientAnimation 30s ease infinite;
-    -moz-animation: GradientAnimation 30s ease infinite;
-    animation: GradientAnimation 30s ease infinite;
-    position: relative;
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-image:
-            repeating-linear-gradient(-45deg, transparent, transparent 2px, rgba(255,255,255,0.1) 2px, rgba(255,255,255,0.1) 4px);
-        pointer-events: none;
-    }
-}
-
-@-webkit-keyframes GradientAnimation {
-    0%{background-position:0% 50%}
-    50%{background-position:100% 50%}
-    100%{background-position:0% 50%}
-}
-@-moz-keyframes GradientAnimation {
-    0%{background-position:0% 50%}
-    50%{background-position:100% 50%}
-    100%{background-position:0% 50%}
-}
-@keyframes GradientAnimation {
-    0%{background-position:0% 50%}
-    50%{background-position:100% 50%}
-    100%{background-position:0% 50%}
 }

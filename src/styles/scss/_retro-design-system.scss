@@ -1,0 +1,591 @@
+// =============================================================================
+// RETRO-FUTURIST DESIGN SYSTEM — Dual Mode (Dark Cyber / Light Cyber)
+// Compatible avec Bulma CSS sans conflit de grille
+// =============================================================================
+
+// ─── CSS Variables — Theme Tokens ─────────────────────────────────────────────
+:root {
+  // Light Mode (par défaut quand body n'a pas .dark)
+  --bg-main: #f4f6f5;
+  --bg-card: rgba(255, 255, 255, 0.90);
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --border-card: rgba(0, 135, 81, 0.35);
+  --border-card-hover: rgba(0, 135, 81, 0.85);
+  --shadow-card: 0 4px 18px rgba(0, 135, 81, 0.08);
+  --shadow-card-hover: 0 8px 28px rgba(0, 135, 81, 0.20);
+  --text-main: #111827;
+  --text-muted: #4b5563;
+  --color-accent: #008751;
+  --color-accent-dim: #059669;
+  --color-accent-glow: rgba(0, 135, 81, 0.3);
+  --badge-bg: rgba(0, 135, 81, 0.08);
+  --badge-border: rgba(0, 135, 81, 0.35);
+  --badge-text: #008751;
+  --navbar-bg: rgba(244, 246, 245, 0.94);
+  --navbar-dropdown-bg: #ffffff;
+  --navbar-border: rgba(0, 135, 81, 0.2);
+  --navbar-text: #1f2937;
+  --scanline-color: rgba(0, 0, 0, 0.02);
+  --footer-bg: rgba(240, 243, 241, 0.96);
+  --footer-border: rgba(0, 135, 81, 0.2);
+}
+
+body.dark {
+  // Dark Mode (cyberpunk retro-futuriste néon)
+  --bg-main: #050505;
+  --bg-card: rgba(10, 10, 10, 0.85);
+  --bg-glass: rgba(5, 5, 5, 0.75);
+  --border-card: rgba(0, 255, 65, 0.3);
+  --border-card-hover: rgba(0, 255, 65, 0.8);
+  --shadow-card: 0 0 16px rgba(0, 255, 65, 0.12);
+  --shadow-card-hover: 0 0 28px rgba(0, 255, 65, 0.28);
+  --text-main: rgba(255, 255, 255, 0.92);
+  --text-muted: rgba(255, 255, 255, 0.72);
+  --color-accent: #00FF41;
+  --color-accent-dim: #39FF14;
+  --color-accent-glow: rgba(0, 255, 65, 0.6);
+  --badge-bg: rgba(0, 255, 65, 0.08);
+  --badge-border: rgba(0, 255, 65, 0.4);
+  --badge-text: #00FF41;
+  --navbar-bg: rgba(5, 5, 5, 0.92);
+  --navbar-dropdown-bg: #0a0a0a;
+  --navbar-border: rgba(0, 255, 65, 0.3);
+  --navbar-text: rgba(255, 255, 255, 0.85);
+  --scanline-color: rgba(255, 255, 255, 0.03);
+  --footer-bg: rgba(5, 5, 5, 0.95);
+  --footer-border: rgba(0, 255, 65, 0.25);
+}
+
+// ─── Typography ───────────────────────────────────────────────────────────────
+$font-pixel: 'Courier New', 'Lucida Console', monospace;
+$font-body:  'Inter', 'Segoe UI', system-ui, sans-serif;
+
+// =============================================================================
+// 1. RESET GLOBAL — adaptatif Dark / Light
+// =============================================================================
+html, body {
+  background-color: var(--bg-main) !important;
+  color: var(--text-main) !important;
+  min-height: 100%;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.section,
+.container,
+.hero,
+.hero-body,
+nav.navbar,
+footer.footer {
+  background-color: transparent !important;
+}
+
+// =============================================================================
+// 2. TYPOGRAPHIE
+// =============================================================================
+h1, h2, h3,
+.title {
+  font-family: $font-pixel !important;
+  color: var(--color-accent) !important;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 10px var(--color-accent-glow);
+  transition: color 300ms ease, text-shadow 300ms ease;
+}
+
+p, .content, .subtitle, li, label {
+  font-family: $font-body !important;
+  color: var(--text-main) !important;
+  line-height: 1.75;
+}
+
+.subtitle {
+  color: var(--text-muted) !important;
+}
+
+// =============================================================================
+// 3. BADGES TECH
+// =============================================================================
+.pxl-badge {
+  display: inline-block;
+  font-family: $font-pixel;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--badge-text) !important;
+  background: var(--badge-bg) !important;
+  border: 1px solid var(--badge-border) !important;
+  padding: 2px 8px;
+  margin: 2px;
+  border-radius: 4px;
+  transition: all 250ms ease;
+}
+
+// =============================================================================
+// 4. NAVBAR
+// =============================================================================
+nav.navbar {
+  background-color: var(--navbar-bg) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--navbar-border) !important;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+  transition: background-color 300ms, border-color 300ms;
+
+  .navbar-item,
+  .navbar-link {
+    color: var(--navbar-text) !important;
+    font-family: $font-pixel;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    background: transparent !important;
+    transition: color 200ms, text-shadow 200ms;
+
+    &:hover {
+      color: var(--color-accent) !important;
+      text-shadow: 0 0 8px var(--color-accent-glow);
+    }
+  }
+
+  .navbar-dropdown {
+    background-color: var(--navbar-dropdown-bg) !important;
+    border: 1px solid var(--navbar-border) !important;
+    border-top: none !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .navbar-burger span {
+    background-color: var(--color-accent) !important;
+  }
+
+  .profile-name {
+    color: var(--color-accent) !important;
+    font-family: $font-pixel;
+    text-shadow: 0 0 8px var(--color-accent-glow);
+  }
+
+  .navbar-burger {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    flex: 0 0 3.25rem;
+    padding: 0;
+    margin-left: auto;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    color: var(--color-accent);
+  }
+
+  .navbar-burger span {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1;
+    width: 16px;
+    height: 1px;
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  nav.navbar {
+    min-height: 3.25rem;
+
+    .navbar-brand {
+      min-height: 3.25rem;
+      width: 100%;
+    }
+
+    .navbar-burger {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      width: 3.25rem;
+      height: 3.25rem;
+      flex: 0 0 3.25rem;
+      margin-left: auto;
+      cursor: pointer;
+    }
+
+    .navbar-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      max-height: calc(100vh - 3.25rem);
+      overflow-y: auto;
+      padding: 0.5rem 0 1rem;
+      background-color: var(--navbar-bg) !important;
+      border-bottom: 1px solid var(--navbar-border);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .navbar-start {
+      display: block;
+      width: 100%;
+    }
+
+    .navbar-start > .navbar-item,
+    .navbar-start > .navbar-item.has-dropdown {
+      width: 100%;
+      min-height: 3rem;
+      padding: 0.75rem 1.25rem;
+    }
+
+    .navbar-dropdown {
+      position: static;
+      display: block;
+      width: 100%;
+      padding: 0.25rem 0;
+      margin-top: 0.25rem;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none;
+    }
+
+    .navbar-dropdown .navbar-item {
+      padding-left: 2.25rem;
+    }
+
+    hr {
+      width: calc(100% - 2.5rem);
+      margin: 0.25rem 1.25rem;
+      background-color: var(--navbar-border);
+    }
+  }
+}
+
+// =============================================================================
+// 5. HERO SECTION
+// =============================================================================
+#hero,
+#hero.hero {
+  background: transparent !important;
+  position: relative !important;
+
+  .hero-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+  }
+}
+
+// Hero Card : même composant et style exact qu'une carte projet Bulma
+#hero-card.card {
+  max-width: 580px;
+  width: 100%;
+  margin: 0 auto;
+
+  .card-content {
+    padding: 1.75rem 2rem;
+  }
+
+  .title {
+    font-size: 1.35rem !important;
+    color: var(--color-accent) !important;
+  }
+
+  .subtitle {
+    color: var(--text-muted) !important;
+  }
+}
+
+.hero-avatar-figure {
+  width: 72px;
+  height: 72px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// Photo de profil — glow adaptatif
+#profile {
+  border: 2px solid var(--color-accent);
+  box-shadow:
+    0 0 14px var(--color-accent-glow),
+    0 0 30px rgba(0, 135, 81, 0.2);
+  transition: box-shadow 300ms, transform 300ms;
+
+  &:hover {
+    box-shadow:
+      0 0 24px var(--color-accent-glow),
+      0 0 48px var(--color-accent-glow);
+    transform: scale(1.03);
+    filter: none !important;
+  }
+}
+
+// =============================================================================
+// 6. SCROLL INDICATOR
+// =============================================================================
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounce-neon 2s infinite;
+  color: var(--color-accent);
+  filter: drop-shadow(0 0 6px var(--color-accent-glow));
+}
+
+@keyframes bounce-neon {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(-10px); }
+}
+
+// =============================================================================
+// 7. SOCIAL SECTION
+// =============================================================================
+#social.section {
+  background: transparent !important;
+
+  .level-item.link {
+    color: var(--text-muted) !important;
+    transition: color 200ms, filter 200ms;
+
+    &:hover {
+      color: var(--color-accent) !important;
+      filter: drop-shadow(0 0 10px var(--color-accent-glow));
+    }
+  }
+}
+
+// =============================================================================
+// 8. ABOUT SECTION — Bordures arrondies unifiées
+// =============================================================================
+#about.section {
+  background: transparent !important;
+
+  .box {
+    background: var(--bg-card) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-card) !important;
+    border-radius: 10px !important;
+    box-shadow: var(--shadow-card) !important;
+    color: var(--color-accent) !important;
+    transition: box-shadow 300ms ease, border-color 250ms ease-out;
+
+    &:hover {
+      border-color: var(--border-card-hover) !important;
+      box-shadow: var(--shadow-card-hover) !important;
+    }
+
+    p.title {
+      font-family: $font-pixel !important;
+      font-size: 0.75rem !important;
+      color: var(--color-accent) !important;
+    }
+  }
+}
+
+// =============================================================================
+// 9. PROJECTS — Cartes avec bordures arrondies unifiées (comme la section About)
+// =============================================================================
+#projects.section {
+  background: transparent !important;
+}
+
+article.card {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-card) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  color: var(--text-main);
+  box-shadow: var(--shadow-card) !important;
+  transition: box-shadow 300ms ease, transform 250ms ease, border-color 250ms ease-out;
+
+  &:hover {
+    border-color: var(--border-card-hover) !important;
+    box-shadow: var(--shadow-card-hover) !important;
+    transform: translateY(-4px);
+  }
+
+  .card-content {
+    background: transparent;
+
+    .title { font-size: 1rem !important; }
+  }
+
+  .tag.is-primary {
+    @extend .pxl-badge;
+  }
+
+  // Overlay sur l'image au hover
+  .card-image {
+    position: relative;
+    overflow: hidden;
+
+    img:hover {
+      filter: none;
+      transform: none;
+    }
+  }
+}
+
+// =============================================================================
+// 10. FOOTER
+// =============================================================================
+footer.footer {
+  background-color: var(--footer-bg) !important;
+  border-top: 1px solid var(--footer-border);
+  color: var(--text-muted);
+  transition: background-color 300ms, border-color 300ms;
+
+  a.link {
+    color: var(--text-muted) !important;
+    font-family: $font-pixel;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: color 200ms, filter 200ms;
+
+    &:hover {
+      color: var(--color-accent) !important;
+      filter: drop-shadow(0 0 6px var(--color-accent-glow));
+      text-decoration: none !important;
+    }
+  }
+
+  p.level-item {
+    font-family: $font-pixel;
+    font-size: 0.75rem;
+    color: var(--color-accent) !important;
+    letter-spacing: 0.08em;
+  }
+
+  .logo {
+    filter: grayscale(0.3) brightness(0.8);
+    transition: filter 300ms;
+    &:hover { filter: grayscale(0) brightness(1.1) drop-shadow(0 0 6px var(--color-accent-glow)); }
+  }
+}
+
+// =============================================================================
+// 11. BUTTONS
+// =============================================================================
+.button.is-primary,
+.button.pxl-btn {
+  font-family: $font-pixel !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  background: transparent !important;
+  color: var(--color-accent) !important;
+  border: 1px solid var(--color-accent) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 0 10px var(--color-accent-glow);
+  transition: box-shadow 250ms, background 250ms, border-color 250ms;
+
+  &:hover {
+    background: var(--badge-bg) !important;
+    box-shadow: 0 0 20px var(--color-accent-glow);
+  }
+}
+
+// =============================================================================
+// 12. SCANLINES overlay (pseudo-élément sur body)
+// =============================================================================
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    var(--scanline-color) 2px,
+    var(--scanline-color) 4px
+  );
+}
+
+// =============================================================================
+// 13. RESPONSIVE — Optimisation complète mobile (Lisibilité & Fluidité)
+// =============================================================================
+@media (max-width: 768px) {
+  #hero-card.card {
+    width: 100% !important;
+    margin: 0 auto !important;
+
+    .card-content {
+      padding: 1.25rem 1rem !important;
+    }
+
+    .media {
+      margin-bottom: 0.75rem !important;
+    }
+
+    .media-left {
+      margin-right: 0.75rem !important;
+    }
+
+    .title {
+      font-size: 1.15rem !important;
+      line-height: 1.25 !important;
+      margin-bottom: 0.25rem !important;
+    }
+
+    .subtitle {
+      font-size: 0.82rem !important;
+      line-height: 1.35 !important;
+      color: var(--text-muted) !important;
+    }
+  }
+
+  .hero-avatar-figure {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  // Cartes et conteneurs sur mobile
+  article.card,
+  #about.section .box {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.08) !important;
+    border-radius: 10px !important;
+  }
+
+  #about.section .box:hover {
+    border-color: var(--border-card-hover) !important;
+    box-shadow: var(--shadow-card-hover) !important;
+  }
+
+  // Désactivation des scanlines sur mobile (perf)
+  body::after { display: none; }
+
+  .pxl-badge {
+    font-size: 0.62rem !important;
+    padding: 2px 6px !important;
+  }
+
+  .button.pxl-btn {
+    font-size: 0.72rem !important;
+    padding: 0.45rem 0.8rem !important;
+  }
+}
+
+// =============================================================================
+// 14. ANIMATION UTILITAIRE — clignotement curseur
+// =============================================================================
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.pxl-cursor::after {
+  content: '_';
+  display: inline;
+  color: var(--color-accent);
+  animation: cursor-blink 1s step-end infinite;
+}

@@ -27,7 +27,8 @@
             "do1": "Applications",
             "do2": "Sites Web",
             "do3": "Jeux",
-            "do4": "Graphismes"
+            "do4": "Graphismes",
+            "do5": "3D / WebGL"
         },
         "resume": {
             "title": "Curriculum Vitae",

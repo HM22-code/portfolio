@@ -27,7 +27,8 @@
             "do1": "Applications",
             "do2": "Websites",
             "do3": "Games",
-            "do4": "Graphics"
+            "do4": "Graphics",
+            "do5": "3D / WebGL"
         },
         "projects": {
             "title": "Projects",

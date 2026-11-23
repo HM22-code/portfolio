@@ -1,20 +1,27 @@
 import { useState, useEffect } from 'react';
 
 function useDarkTheme() {
-    const [isDark, setIsDark] = useState<boolean>(false);
+    const [isDark, setIsDark] = useState<boolean>(() => {
+        const saved = localStorage.getItem('theme');
+        if (saved !== null) {
+            return saved === 'dark';
+        }
+        // Mode sombre par défaut pour l'expérience rétrofuturiste
+        return true;
+    });
 
     useEffect(() => {
-        // Check system preference on mount
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (prefersDark) {
-            setIsDark(true);
-            document.querySelector('body')?.classList.add('dark');
+        if (isDark) {
+            document.body.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.body.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
         }
-    }, []);
+    }, [isDark]);
 
     const toggleDarkTheme = (): void => {
-        setIsDark(!isDark);
-        document.querySelector('body')?.classList.toggle('dark');
+        setIsDark((prev) => !prev);
     };
 
     return { isDark, toggleDarkTheme };

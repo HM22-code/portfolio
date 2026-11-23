@@ -1,13 +1,17 @@
-// Bulma variable overrides
-$primary: #00E436;
-$secondary: #008751;
-$link: $primary;
-$info: $secondary;
-$family-primary: 'ztnature-medium', sans-serif;
-$family-secondary: 'ztnature-thin', sans-serif;
-$card-border-radius: 12px;
+// Bulma variable overrides — Retro-Futurist Neon Green
+$primary:   #00FF41;      // Vert néon vif (accent principal)
+$secondary: #008751;      // Vert néon sombre
+$link:      $primary;
+$info:      $secondary;
+$family-primary:   'ztnature-medium', 'Courier New', monospace;
+$family-secondary: 'ztnature-thin', 'Inter', sans-serif;
+$card-border-radius: 0;   // Pas d'arrondi : style pixel art
 $column-gap: 0.75rem;
-$card-shadow: 0 0px 0px rgba(0, 0, 0, 0.1);
+$card-shadow: none;       // Géré manuellement via box-shadow néon
+
+// Fond global imposé à Bulma
+$body-background-color: #050505;
+$body-color: rgba(255, 255, 255, 0.90);
 
 // Logo colors
 $vite-color: #646cffaa;

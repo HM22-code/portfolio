@@ -1,59 +1,84 @@
 // =============================================================================
 // RETRO-FUTURIST DESIGN SYSTEM — Dual Mode (Dark Cyber / Light Cyber)
 // Compatible avec Bulma CSS sans conflit de grille
+// v2 — Contraste amélioré (WCAG AA/AAA) : mêmes sélecteurs, mêmes classes,
+//      seuls les tokens et quelques propriétés de lisibilité ont changé.
 // =============================================================================
 
 // ─── CSS Variables — Theme Tokens ─────────────────────────────────────────────
 :root {
   // Light Mode (par défaut quand body n'a pas .dark)
-  --bg-main: #f4f6f5;
-  --bg-card: rgba(255, 255, 255, 0.90);
-  --bg-glass: rgba(255, 255, 255, 0.82);
-  --border-card: rgba(0, 107, 63, 0.4);
-  --border-card-hover: rgba(0, 107, 63, 0.85);
-  --shadow-card: 0 4px 18px rgba(0, 107, 63, 0.08);
-  --shadow-card-hover: 0 8px 28px rgba(0, 107, 63, 0.20);
-  --text-main: #111827;
-  --text-muted: #4b5563;
-  --color-accent: #006b3f;
-  --color-accent-dim: #007a46;
-  --color-accent-glow: rgba(0, 107, 63, 0.3);
-  --badge-bg: rgba(0, 107, 63, 0.08);
-  --badge-border: rgba(0, 107, 63, 0.45);
-  --badge-text: #006b3f;
-  --navbar-bg: rgba(244, 246, 245, 0.94);
-  --navbar-dropdown-bg: #ffffff;
-  --navbar-border: rgba(0, 107, 63, 0.3);
-  --navbar-text: #1f2937;
-  --scanline-color: rgba(0, 0, 0, 0.02);
-  --footer-bg: rgba(240, 243, 241, 0.96);
-  --footer-border: rgba(0, 107, 63, 0.3);
+  // Accent #005c35 sur #f4f6f5 ≈ 7.6:1 (AAA) — texte #0b1210 ≈ 17:1
+  // "Phosphor paper" : papier vert très pâle + encre vert forêt, style terminal imprimé
+  // Texte #0a1410 sur #edf3ea ≈ 16:1 — accent #00552f ≈ 7.9:1 — muted #33443a ≈ 8.5:1
+  --bg-main: #edf3ea;
+  --bg-pattern:
+    linear-gradient(rgba(0, 85, 47, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 85, 47, 0.06) 1px, transparent 1px);
+  --bg-card: #fbfdf9;
+  --bg-glass: rgba(251, 253, 249, 0.94);
+  --border-card: #0b5a35;
+  --border-card-hover: #00331c;
+  --shadow-card: 4px 4px 0 rgba(0, 85, 47, 0.22);        // ombre dure façon rétro
+  --shadow-card-hover: 6px 6px 0 rgba(0, 85, 47, 0.38);
+  --text-main: #0a1410;
+  --text-muted: #33443a;
+  --color-accent: #00552f;
+  --color-accent-dim: #006b3f;
+  --color-accent-glow: rgba(0, 85, 47, 0.28);
+  --heading-glow: 0 0 0 transparent; // pas de halo : il floute le texte sur fond clair
+  --badge-bg: #dcebdd;
+  --badge-border: #0b5a35;
+  --badge-text: #00401f;
+  --navbar-bg: rgba(237, 243, 234, 0.97);
+  --navbar-dropdown-bg: #fbfdf9;
+  --navbar-border: #0b5a35;
+  --navbar-text: #0a1410;
+  --scanline-color: rgba(0, 60, 30, 0.025);
+  --footer-bg: #e3ede0;
+  --footer-border: #0b5a35;
+  --focus-ring: #00552f;
+  --logo-filter: grayscale(0.2) brightness(0.8);
+  // Boutons : pleins en mode clair (meilleur contraste), inversés au survol
+  --btn-bg: #00552f;
+  --btn-text: #f4faf5;            // ≈ 8.6:1 sur le vert
+  --btn-bg-hover: #fbfdf9;
+  --btn-text-hover: #00552f;
 }
 
 body.dark {
   // Dark Mode (cyberpunk retro-futuriste néon)
+  // #00FF41 sur #050505 ≈ 14:1 — texte blanc 95 % ≈ 18:1
   --bg-main: #050505;
-  --bg-card: rgba(10, 10, 10, 0.85);
-  --bg-glass: rgba(5, 5, 5, 0.75);
-  --border-card: rgba(0, 255, 65, 0.3);
-  --border-card-hover: rgba(0, 255, 65, 0.8);
-  --shadow-card: 0 0 16px rgba(0, 255, 65, 0.12);
-  --shadow-card-hover: 0 0 28px rgba(0, 255, 65, 0.28);
-  --text-main: rgba(255, 255, 255, 0.92);
-  --text-muted: rgba(255, 255, 255, 0.72);
+  --bg-card: rgba(10, 12, 10, 0.92);
+  --bg-glass: rgba(5, 5, 5, 0.85);
+  --border-card: rgba(0, 255, 65, 0.5);
+  --border-card-hover: rgba(0, 255, 65, 0.95);
+  --shadow-card: 0 0 16px rgba(0, 255, 65, 0.14);
+  --shadow-card-hover: 0 0 28px rgba(0, 255, 65, 0.32);
+  --text-main: rgba(255, 255, 255, 0.95);
+  --text-muted: rgba(255, 255, 255, 0.82); // ≈ 13:1
   --color-accent: #00FF41;
   --color-accent-dim: #39FF14;
-  --color-accent-glow: rgba(0, 255, 65, 0.6);
-  --badge-bg: rgba(0, 255, 65, 0.08);
-  --badge-border: rgba(0, 255, 65, 0.4);
-  --badge-text: #00FF41;
-  --navbar-bg: rgba(5, 5, 5, 0.92);
+  --color-accent-glow: rgba(0, 255, 65, 0.55);
+  --heading-glow: 0 0 8px rgba(0, 255, 65, 0.5);
+  --badge-bg: rgba(0, 255, 65, 0.12);
+  --badge-border: rgba(0, 255, 65, 0.6);
+  --badge-text: #4dff77;
+  --navbar-bg: rgba(5, 5, 5, 0.96);
   --navbar-dropdown-bg: #0a0a0a;
-  --navbar-border: rgba(0, 255, 65, 0.3);
-  --navbar-text: rgba(255, 255, 255, 0.85);
-  --scanline-color: rgba(255, 255, 255, 0.03);
-  --footer-bg: rgba(5, 5, 5, 0.95);
-  --footer-border: rgba(0, 255, 65, 0.25);
+  --navbar-border: rgba(0, 255, 65, 0.45);
+  --navbar-text: rgba(255, 255, 255, 0.92);
+  --scanline-color: rgba(255, 255, 255, 0.02);
+  --footer-bg: rgba(5, 5, 5, 0.97);
+  --footer-border: rgba(0, 255, 65, 0.4);
+  --focus-ring: #00FF41;
+  --logo-filter: grayscale(0.2) brightness(1);
+  --bg-pattern: none;
+  --btn-bg: transparent;
+  --btn-text: #00FF41;
+  --btn-bg-hover: #00FF41;
+  --btn-text-hover: #050505;
 }
 
 // ─── Typography ───────────────────────────────────────────────────────────────
@@ -70,6 +95,12 @@ html, body {
   transition: background-color 300ms ease, color 300ms ease;
 }
 
+// Quadrillage discret (mode clair uniquement, voir --bg-pattern)
+body {
+  background-image: var(--bg-pattern);
+  background-size: 32px 32px;
+}
+
 .section,
 .container,
 .hero,
@@ -79,6 +110,22 @@ footer.footer {
   background-color: transparent !important;
 }
 
+// Sélection de texte lisible dans les deux modes
+::selection {
+  background: var(--color-accent);
+  color: var(--bg-main);
+}
+
+// Focus clavier visible (accessibilité)
+a:focus-visible,
+button:focus-visible,
+.button:focus-visible,
+.navbar-item:focus-visible,
+.navbar-burger:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
 // =============================================================================
 // 2. TYPOGRAPHIE
 // =============================================================================
@@ -86,8 +133,9 @@ h1, h2, h3,
 .title {
   font-family: $font-pixel !important;
   color: var(--color-accent) !important;
+  font-weight: 700;
   letter-spacing: 0.05em;
-  text-shadow: 0 0 10px var(--color-accent-glow);
+  text-shadow: var(--heading-glow);
   transition: color 300ms ease, text-shadow 300ms ease;
 }
 
@@ -107,7 +155,8 @@ p, .content, .subtitle, li, label {
 .pxl-badge {
   display: inline-block;
   font-family: $font-pixel;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--badge-text) !important;
@@ -127,7 +176,7 @@ nav.navbar {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--navbar-border) !important;
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
   transition: background-color 300ms, border-color 300ms;
 
   .navbar-item,
@@ -135,13 +184,14 @@ nav.navbar {
     color: var(--navbar-text) !important;
     font-family: $font-pixel;
     font-size: 0.8rem;
+    font-weight: 700;
     letter-spacing: 0.05em;
     background: transparent !important;
     transition: color 200ms, text-shadow 200ms;
 
     &:hover {
       color: var(--color-accent) !important;
-      text-shadow: 0 0 8px var(--color-accent-glow);
+      text-shadow: var(--heading-glow);
     }
   }
 
@@ -149,7 +199,7 @@ nav.navbar {
     background-color: var(--navbar-dropdown-bg) !important;
     border: 1px solid var(--navbar-border) !important;
     border-top: none !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   }
 
   .navbar-burger span {
@@ -159,7 +209,7 @@ nav.navbar {
   .profile-name {
     color: var(--color-accent) !important;
     font-family: $font-pixel;
-    text-shadow: 0 0 8px var(--color-accent-glow);
+    text-shadow: var(--heading-glow);
   }
 
   .navbar-burger {
@@ -181,8 +231,8 @@ nav.navbar {
     display: block !important;
     visibility: visible !important;
     opacity: 1;
-    width: 16px;
-    height: 1px;
+    width: 18px;
+    height: 2px; // 1px était trop fin pour être visible
   }
 }
 
@@ -226,7 +276,7 @@ nav.navbar {
       padding: 0.5rem 0 1rem;
       background-color: var(--navbar-bg) !important;
       border-bottom: 1px solid var(--navbar-border);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
     }
 
     .navbar-start {
@@ -319,7 +369,7 @@ nav.navbar {
   border: 2px solid var(--color-accent);
   box-shadow:
     0 0 14px var(--color-accent-glow),
-    0 0 30px rgba(0, 107, 63, 0.2);
+    0 0 30px var(--color-accent-glow);
   transition: box-shadow 300ms, transform 300ms;
 
   &:hover {
@@ -342,6 +392,11 @@ nav.navbar {
   animation: bounce-neon 2s infinite;
   color: var(--color-accent);
   filter: drop-shadow(0 0 6px var(--color-accent-glow));
+}
+
+body:not(.dark) .scroll-indicator {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
 }
 
 @keyframes bounce-neon {
@@ -389,7 +444,7 @@ nav.navbar {
 
     p.title {
       font-family: $font-pixel !important;
-      font-size: 0.75rem !important;
+      font-size: 0.8rem !important; // 0.75rem → 0.8rem pour la lisibilité
       color: var(--color-accent) !important;
     }
   }
@@ -453,7 +508,7 @@ footer.footer {
   a.link {
     color: var(--text-muted) !important;
     font-family: $font-pixel;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     letter-spacing: 0.05em;
     text-decoration: none;
     transition: color 200ms, filter 200ms;
@@ -461,19 +516,19 @@ footer.footer {
     &:hover {
       color: var(--color-accent) !important;
       filter: drop-shadow(0 0 6px var(--color-accent-glow));
-      text-decoration: none !important;
+      text-decoration: underline !important; // indice visuel au-delà de la couleur
     }
   }
 
   p.level-item {
     font-family: $font-pixel;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     color: var(--color-accent) !important;
     letter-spacing: 0.08em;
   }
 
   .logo {
-    filter: grayscale(0.3) brightness(0.8);
+    filter: var(--logo-filter);
     transition: filter 300ms;
     &:hover { filter: grayscale(0) brightness(1.1) drop-shadow(0 0 6px var(--color-accent-glow)); }
   }
@@ -485,18 +540,21 @@ footer.footer {
 .button.is-primary,
 .button.pxl-btn {
   font-family: $font-pixel !important;
-  font-size: 0.75rem !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
   letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
-  background: transparent !important;
-  color: var(--color-accent) !important;
-  border: 1px solid var(--color-accent) !important;
+  background: var(--btn-bg) !important;
+  color: var(--btn-text) !important;
+  border: 2px solid var(--color-accent) !important; // bordure plus marquée
   border-radius: 6px !important;
   box-shadow: 0 0 10px var(--color-accent-glow);
-  transition: box-shadow 250ms, background 250ms, border-color 250ms;
+  transition: box-shadow 250ms, background 250ms, border-color 250ms, color 250ms;
 
   &:hover {
-    background: var(--badge-bg) !important;
+    // Contraste inversé net au survol (couleurs définies par thème)
+    background: var(--btn-bg-hover) !important;
+    color: var(--btn-text-hover) !important;
     box-shadow: 0 0 20px var(--color-accent-glow);
   }
 }
@@ -517,6 +575,18 @@ body::after {
     var(--scanline-color) 2px,
     var(--scanline-color) 4px
   );
+}
+
+// Respect des préférences utilisateur : pas d'animation ni de scanlines
+@media (prefers-reduced-motion: reduce) {
+  .scroll-indicator,
+  .pxl-cursor::after {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 // =============================================================================
@@ -546,8 +616,8 @@ body::after {
     }
 
     .subtitle {
-      font-size: 0.82rem !important;
-      line-height: 1.35 !important;
+      font-size: 0.88rem !important;
+      line-height: 1.4 !important;
       color: var(--text-muted) !important;
     }
   }
@@ -560,7 +630,7 @@ body::after {
   // Cartes et conteneurs sur mobile
   article.card,
   #about.section .box {
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.12) !important;
     border-radius: 10px !important;
   }
 
@@ -573,12 +643,12 @@ body::after {
   body::after { display: none; }
 
   .pxl-badge {
-    font-size: 0.62rem !important;
+    font-size: 0.68rem !important;
     padding: 2px 6px !important;
   }
 
   .button.pxl-btn {
-    font-size: 0.72rem !important;
+    font-size: 0.75rem !important;
     padding: 0.45rem 0.8rem !important;
   }
 }

@@ -31,7 +31,6 @@ function ProjectCard({ project }: ProjectCardProps) {
                 <div className="card-content" style={{ flex: 1, display: "flex", flexDirection: "column" }}>
                     <div style={{ marginBottom: "0.75rem" }}>
                         <p className="title is-5">{project.title}</p>
-                        <p className="subtitle is-6">{project.subtitle}</p>
                     </div>
 
                     <div style={{ marginBottom: "0.75rem", display: "flex", flexWrap: "wrap" }}>

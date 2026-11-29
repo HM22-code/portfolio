@@ -11,10 +11,9 @@
 
 @import 'bulma-variables';
 @import '../node_modules/bulma/bulma.sass';
-@import '../themes/dark-theme';
 
 // ─── Retro-Futurist Design System (importé à la fin pour priorité absolue) ───
-@import 'retro-design-system';
+@import '../themes/retro-design-system';
 
 a {
     color: $primary;

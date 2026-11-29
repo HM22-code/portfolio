@@ -20,13 +20,14 @@ function TopoGrid({ mouse, isDark }: { mouse: React.MutableRefObject<MouseState>
   // Segments adaptés pour un rendu 60 FPS ultra-léger
   const isMobile = size.width < 768;
   const segments = isMobile ? 20 : 36;
+  const widthSegments = isMobile ? 38 : 68;
 
   // Géométrie : plan large incliné pour bien voir les reliefs
   const geometry = useMemo(() => {
-    const geo = new THREE.PlaneGeometry(34, 34, segments, segments);
+    const geo = new THREE.PlaneGeometry(64, 34, widthSegments, segments);
     geo.rotateX(-Math.PI / 2.3);
     return geo;
-  }, [segments]);
+  }, [segments, widthSegments]);
 
   // Frame loop : mise à jour directe du Float32Array (zéro allocation, zéro appel de méthode)
   useFrame((state) => {
@@ -71,7 +72,7 @@ function TopoGrid({ mouse, isDark }: { mouse: React.MutableRefObject<MouseState>
   return (
     <mesh ref={meshRef} geometry={geometry} position={[0, -2.2, -1]}>
       <meshBasicMaterial
-        color={isDark ? "#00FF41" : "#008751"}
+        color={isDark ? "#00FF41" : "#006b3f"}
         wireframe={true}
         transparent={true}
         opacity={isMobile ? (isDark ? 0.4 : 0.35) : (isDark ? 0.55 : 0.45)}
@@ -111,7 +112,7 @@ function StarField({ isDark }: { isDark: boolean }) {
         />
       </bufferGeometry>
       <pointsMaterial
-        color={isDark ? "#00FF41" : "#008751"}
+        color={isDark ? "#00FF41" : "#006b3f"}
         size={0.04}
         transparent
         opacity={isDark ? 0.6 : 0.45}

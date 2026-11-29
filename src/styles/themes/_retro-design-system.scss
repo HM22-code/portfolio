@@ -9,25 +9,25 @@
   --bg-main: #f4f6f5;
   --bg-card: rgba(255, 255, 255, 0.90);
   --bg-glass: rgba(255, 255, 255, 0.82);
-  --border-card: rgba(0, 135, 81, 0.35);
-  --border-card-hover: rgba(0, 135, 81, 0.85);
-  --shadow-card: 0 4px 18px rgba(0, 135, 81, 0.08);
-  --shadow-card-hover: 0 8px 28px rgba(0, 135, 81, 0.20);
+  --border-card: rgba(0, 107, 63, 0.4);
+  --border-card-hover: rgba(0, 107, 63, 0.85);
+  --shadow-card: 0 4px 18px rgba(0, 107, 63, 0.08);
+  --shadow-card-hover: 0 8px 28px rgba(0, 107, 63, 0.20);
   --text-main: #111827;
   --text-muted: #4b5563;
-  --color-accent: #008751;
-  --color-accent-dim: #059669;
-  --color-accent-glow: rgba(0, 135, 81, 0.3);
-  --badge-bg: rgba(0, 135, 81, 0.08);
-  --badge-border: rgba(0, 135, 81, 0.35);
-  --badge-text: #008751;
+  --color-accent: #006b3f;
+  --color-accent-dim: #007a46;
+  --color-accent-glow: rgba(0, 107, 63, 0.3);
+  --badge-bg: rgba(0, 107, 63, 0.08);
+  --badge-border: rgba(0, 107, 63, 0.45);
+  --badge-text: #006b3f;
   --navbar-bg: rgba(244, 246, 245, 0.94);
   --navbar-dropdown-bg: #ffffff;
-  --navbar-border: rgba(0, 135, 81, 0.2);
+  --navbar-border: rgba(0, 107, 63, 0.3);
   --navbar-text: #1f2937;
   --scanline-color: rgba(0, 0, 0, 0.02);
   --footer-bg: rgba(240, 243, 241, 0.96);
-  --footer-border: rgba(0, 135, 81, 0.2);
+  --footer-border: rgba(0, 107, 63, 0.3);
 }
 
 body.dark {
@@ -319,7 +319,7 @@ nav.navbar {
   border: 2px solid var(--color-accent);
   box-shadow:
     0 0 14px var(--color-accent-glow),
-    0 0 30px rgba(0, 135, 81, 0.2);
+    0 0 30px rgba(0, 107, 63, 0.2);
   transition: box-shadow 300ms, transform 300ms;
 
   &:hover {

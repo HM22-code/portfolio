@@ -2,12 +2,16 @@ import { useTranslation } from 'react-i18next';
 import ProjectCard from '../../components/ProjectCard';
 import { ProjectItem } from '../../interfaces/ProjectItem';
 
+const project1 = `${import.meta.env.BASE_URL}assets/img/project-1.png`;
+const project2 = `${import.meta.env.BASE_URL}assets/img/project-2.png`;
+const project3 = `${import.meta.env.BASE_URL}assets/img/project-3.png`;
+
 function Projects() {
     const { t } = useTranslation();
 
     const projects: ProjectItem[] = [
         {
-            preview:     '/assets/img/project-1.png',
+            preview:     project1,
             title:       t('projects.project1'),
             subtitle:    t('projects.subtitle1'),
             description: t('projects.description1'),
@@ -15,7 +19,7 @@ function Projects() {
             githubLink:  'https://github.com/HM22-code/RPG-idea',
         },
         {
-            preview:     '/assets/img/project-2.png',
+            preview:     project2,
             title:       t('projects.project2'),
             subtitle:    t('projects.subtitle2'),
             description: t('projects.description2'),
@@ -23,7 +27,7 @@ function Projects() {
             liveLink:    'https://hm22-code.github.io/static-web-page-showcase/',
         },
         {
-            preview:     '/assets/img/project-3.png',
+            preview:     project3,
             title:       t('projects.project3'),
             subtitle:    t('projects.subtitle3'),
             description: t('projects.description3'),

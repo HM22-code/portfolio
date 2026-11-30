@@ -41,6 +41,7 @@ function Projects() {
             id="projects"
             className="section"
             data-aos="fade-up"
+            data-aos-mirror="true"
             data-aos-offset="150"
             data-aos-duration="600"
             data-aos-easing="ease-in-out"

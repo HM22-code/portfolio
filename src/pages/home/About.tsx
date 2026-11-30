@@ -33,6 +33,7 @@ function About() {
             id="about"
             className="section"
             data-aos="fade-up"
+            data-aos-mirror="true"
             data-aos-offset="200"
             data-aos-duration="600"
             data-aos-easing="ease-in-out"
@@ -43,6 +44,7 @@ function About() {
                 <div
                     className="column"
                     data-aos="fade-right"
+                    data-aos-mirror="true"
                     data-aos-offset="150"
                     data-aos-duration="700"
                 >
@@ -64,6 +66,7 @@ function About() {
                 <div
                     className="column"
                     data-aos="fade-left"
+                    data-aos-mirror="true"
                     data-aos-offset="150"
                     data-aos-duration="700"
                     data-aos-delay="100"

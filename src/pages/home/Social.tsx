@@ -43,10 +43,6 @@ function Social() {
                         rel="noopener noreferrer"
                         className="level-item link is-primary"
                         aria-label={social.label}
-                        data-aos="fade-up"
-                        data-aos-delay={String(key * 100)}
-                        data-aos-duration="600"
-                        data-aos-easing="ease-in-out"
                     >
                         <div className="is-flex is-flex-direction-column is-align-items-center" style={{ gap: '0.35rem' }}>
                             <Icon path={social.icon} title={social.label} size={1.75} />

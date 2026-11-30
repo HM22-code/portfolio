@@ -13,6 +13,7 @@ function ProjectCard({ project }: ProjectCardProps) {
                 className="card"
                 style={{ height: "100%", display: "flex", flexDirection: "column" }}
                 data-aos="fade-up"
+                data-aos-mirror="true"
                 data-aos-offset="100"
                 data-aos-delay="50"
                 data-aos-duration="800"

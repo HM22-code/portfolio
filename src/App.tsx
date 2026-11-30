@@ -12,7 +12,7 @@ function App() {
     // Initialize AOS library
     useEffect(() => {
         AOS.init({
-            once: true,        // N'anime qu'une seule fois
+            once: false,
             offset: 80,
             duration: 700,
         });

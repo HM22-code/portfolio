@@ -31,6 +31,7 @@ function Banner() {
                     id="hero-card"
                     className="card"
                     data-aos="zoom-in"
+                    data-aos-mirror="true"
                     data-aos-delay="50"
                     data-aos-duration="1000"
                     data-aos-easing="ease-in-out"
